@@ -1,0 +1,17 @@
+[
+  {
+    "date": "2024-01-10",
+    "event": "Contract Signing",
+    "description": "Master Service Agreement signed between Mehta Industries and TechCorp."
+  },
+  {
+    "date": "2024-05-15",
+    "event": "Milestone 1 Breached",
+    "description": "TechCorp fails to deliver the initial CRM integration module."
+  },
+  {
+    "date": "2024-06-05",
+    "event": "Notice of Termination",
+    "description": "Mehta Industries issues a formal notice citing Clause 8.2."
+  }
+]

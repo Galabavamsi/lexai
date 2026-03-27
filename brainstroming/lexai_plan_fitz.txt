@@ -1,0 +1,2291 @@
+
+
+=== PAGE 1 ===
+LexAI — Legal Intelligence PlatformMaster Strategy & Implementation Document 
+LexAI 
+Legal Intelligence & Courtroom Simulation Platform 
+Master Strategy · Architecture · Prototype Guide · Cost Plan 
+ 
+Competition 
+Google Solution Challenge 2026 — Asia Pacific 
+Problem Track 
+Optimizing Legal Intelligence & Contract Management 
+Solution 
+LexAI — End-to-end Legal Intelligence Operating System 
+Core Innovation 
+Multi-Agent Courtroom Simulator + Clause Intelligence Engine 
+AI Stack 
+Gemini 2.0 Flash · Gemini 2.5 Pro · gemini-embedding-001 · Gemini Live 
+Cloud Platform 
+Google Cloud Platform — 11 integrated products 
+Team Budget 
+1,000 Google AI Credits (Pro Account) + GCP Free Tiers 
+Prototype Strategy 
+Local-first MVP → Free tier deployment → Credits for demo only 
+Document Version 
+March 2026 — Comprehensive Master Reference 
+ 
+This document is the single source of truth for building, evaluating, and presenting LexAI. 
+ 
+Google Solution Challenge 2026  ·  Confidential  ·  Page  
+
+
+=== PAGE 2 ===
+LexAI — Legal Intelligence PlatformMaster Strategy & Implementation Document 
+1. The Competition — Google Solution Challenge 
+2026 
+1.1 What Is Google Solution Challenge? 
+Google Solution Challenge (GDSC Solution Challenge) is Google's annual flagship hackathon run through 
+Google Developer Student Clubs worldwide. It challenges university students to build solutions that 
+address one of the United Nations' 17 Sustainable Development Goals (SDGs) using Google technology. 
+ 
+Aspect 
+Detail 
+Organiser 
+Google Developer Student Clubs (GDSC) — Global Program 
+Edition 
+2026 — Annual Competition 
+Target Participants 
+University / college student teams (1–4 members) 
+Format 
+Build a working solution, submit a demo video + code repo + project 
+description 
+Evaluation 
+Three rounds: Regional → Global Top 100 → Global Top 10 Finalists 
+Prizes 
+Global winners: $3,000 cash + Google mentorship + featured on Google 
+channels 
+SDG Alignment 
+Solutions must address at least one UN SDG 
+Tech Requirement 
+Must use at least one Google/Gemini product meaningfully 
+Submission Deadline 
+Typically April–May (check GDSC portal for 2026 exact dates) 
+Demo Format 
+3-minute video + live demo link (Vercel/Cloud Run URL) 
+ 
+1.2 Your Specific Track — Legal Intelligence 
+Track Statement 
+Build tools that analyze fragmented legal documents and help organizations retrieve insights, compare 
+clauses, and detect risks. 
+This is a domain-specific AI track within the broader "SDG 16: Peace, Justice and Strong Institutions" 
+category. 
+ 
+This track is particularly strong because: 
+•​ Under-served domain: Legal AI is a $1.2B market but has almost no open-source tooling for Indian 
+courts and contract law. 
+•​ Clear impact metrics: Reducing legal analysis time from 8+ hours to minutes is measurable and 
+demonstrable. 
+•​ Google tech alignment: Long-context Gemini 2.5 Pro is purpose-built for this — processing entire 
+contracts in one shot is a genuine technical story. 
+•​ Competitive moat: Courtroom simulation using multi-agent AI is genuinely novel — no other team 
+will have it. 
+ 
+1.3 Judging Criteria (Memorise These) 
+Google Solution Challenge 2026  ·  Confidential  ·  Page  
+
+
+=== PAGE 3 ===
+LexAI — Legal Intelligence PlatformMaster Strategy & Implementation Document 
+Criterion 
+Weight 
+What Judges Actually Look For 
+How LexAI Scores 
+Technical Merit 
+40% 
+Correct use of Google APIs, system 
+complexity, code quality, scalability 
+Multi-agent LangGraph + 11 
+GCP products + Gemini 2.5 
+Pro Deep Think = STRONG 
+User Experience 
+10% 
+Is the UI intuitive? Does the demo 
+flow work? Is it polished? 
+Case-first dashboard + voice 
+agent + visualisations = 
+GOOD 
+Alignment with Cause 
+25% 
+Does it genuinely solve the problem 
+statement? Real-world impact? 
+Directly solves document 
+fragmentation — measurable 
+time savings = STRONG 
+Innovation & Creativity 
+25% 
+Something novel the judges haven't 
+seen before in this domain 
+Courtroom simulation is 
+unique — no other legal AI 
+tool does this = VERY 
+STRONG 
+ 
+Strategic Insight 
+You are strongest on Technical Merit (40%) and Innovation (25%) — that is 65% of the total score. 
+Invest your build time proportionally: do not sacrifice technical depth for UI polish. 
+ 
+Google Solution Challenge 2026  ·  Confidential  ·  Page  
+
+
+=== PAGE 4 ===
+LexAI — Legal Intelligence PlatformMaster Strategy & Implementation Document 
+2. Problem Statement — Legal Document 
+Intelligence 
+2.1 The Real-World Problem 
+Legal professionals in India and globally face a crisis of document fragmentation. The average lawyer 
+spends 40–60% of their working hours on document review tasks that should be automatable. This is not a 
+knowledge problem — it is an infrastructure problem. 
+ 
+Current Pain Points (from practising lawyers) 
+Pain Point 
+Current Reality 
+Time Lost 
+Risk 
+Contract analysis 
+Manual clause-by-clause 
+reading of 40–200 page 
+contracts 
+8–20 hours 
+per contract 
+Miss hidden risk clauses 
+Precedent research 
+Manual search on Indian 
+Kanoon, Manupatra — 
+no semantic matching 
+4–8 hours 
+per case 
+Overlook relevant 
+judgements 
+Risk identification 
+No systematic detection 
+— relies on lawyer's 
+memory of similar cases 
+Highly 
+variable 
+Catastrophic missed 
+risks 
+Argument 
+preparation 
+No structured way to test 
+arguments before court 
+6–12 hours 
+per hearing 
+Weak arguments, poor 
+preparation 
+Document 
+fragmentation 
+PDFs, emails, scanned 
+filings across 5+ 
+platforms 
+2–4 hours 
+per case for 
+just 
+organising 
+Context loss between 
+documents 
+Cross-clause 
+reasoning 
+No tool to show how 
+Clause 14 interacts with 
+Clause 22 
+Hours of 
+manual 
+cross-referen
+cing 
+Logical gaps in legal 
+strategy 
+ 
+2.2 Why Existing Tools Fail 
+Existing Tool 
+What It Does 
+Why It Fails for This Problem 
+ChatGPT / Claude 
+(generic) 
+General Q&A on pasted 
+text 
+No document structure, no citations, no legal 
+precedents, not India-specific 
+Contract review SaaS 
+(Kira, Luminance) 
+Enterprise clause 
+extraction 
+$50K+/year, no Indian law, no courtroom prep, no 
+RAG, US-focused 
+Indian Kanoon 
+Legal search engine 
+Full-text search only — no semantic matching, no 
+case analysis, no clause linking 
+Manupatra / SCC 
+Online 
+Premium legal 
+databases 
+Search only — no AI analysis, no contract review, 
+no simulation 
+Generic RAG chatbots 
+Document Q&A 
+No clause structure awareness, no risk scoring, no 
+multi-agent reasoning 
+ 
+The Gap LexAI Fills 
+Google Solution Challenge 2026  ·  Confidential  ·  Page  
+
+
+=== PAGE 5 ===
+LexAI — Legal Intelligence PlatformMaster Strategy & Implementation Document 
+No existing tool combines: structured clause extraction + risk scoring + semantic precedent search + 
+multi-agent courtroom simulation in a single platform designed for Indian legal workflows. 
+LexAI is not a search tool. It is not a chatbot. It is a Legal Intelligence Operating System. 
+ 
+Google Solution Challenge 2026  ·  Confidential  ·  Page  
+
+
+=== PAGE 6 ===
+LexAI — Legal Intelligence PlatformMaster Strategy & Implementation Document 
+3. The Solution — LexAI 
+3.1 One-Line Pitch 
+LexAI transforms fragmented legal documents into structured, actionable 
+intelligence — and simulates courtroom arguments to help lawyers prepare, 
+strategise, and win cases. 
+ 
+3.2 Five Core Pillars 
+Pilla
+r 
+Name 
+What It Does 
+Primary Moat 
+1 
+Clause Intelligence 
+Engine 
+Extracts every clause, builds a 
+dependency graph, scores risk per 
+dimension 
+Structured legal data from 
+unstructured PDFs 
+2 
+Multi-Agent 
+Courtroom 
+Simulator 
+Three AI agents (Plaintiff, Defence, 
+Judge) debate your case in real 
+time 
+Genuinely novel — no other legal 
+AI does this 
+3 
+RAG++ Retrieval 
+System 
+Clause-level semantic search + live 
+precedent retrieval with page 
+citations 
+Grounded answers — no 
+hallucination 
+4 
+Risk Analysis 
+Engine 
+Detects unlimited liability, 
+asymmetric indemnity, weak 
+termination rights, IP conflicts 
+Systematic risk coverage with 
+scores 
+5 
+Programmatic 
+Visual Exhibits 
+D3.js, ECharts, Mermaid, KaTeX 
+renders of case data for courtroom 
+use 
+Deterministic, exportable, 
+judge-ready 
+ 
+3.3 How LexAI Works — End-to-End Flow 
+1.​ User uploads a contract PDF (or email chain, court filing) 
+2.​ Cloud Vision API OCRs the document — extracts text with page/layout metadata 
+3.​ Gemini 2.0 Flash reads the full document — extracts all clauses as structured JSON 
+4.​ Each clause is risk-scored across 4 dimensions: Severity, Frequency, Ambiguity, Legal Exposure 
+5.​ Clause text is embedded with gemini-embedding-001 (3072-dim) — stored in vector index 
+6.​ User sees dashboard: risk heatmap, case timeline, clause graph, AI summary 
+7.​ User asks a question in chat — RAG retrieves relevant clauses + live precedents — Gemini answers 
+with page citations 
+8.​ User launches Courtroom Simulation — three agents reason and debate — judge scores the 
+arguments 
+9.​ All exhibits (heatmap, Sankey, timeline, argument flow diagram) available for export as PDF 
+ 
+3.4 What Makes This Different from Everything Else 
+Feature 
+Generic AI Chat 
+Enterprise Legal SaaS 
+LexAI 
+Clause-level extraction 
+No 
+Yes (US law only) 
+Yes (Indian law 
+focused) 
+Risk scoring 
+No 
+Basic 
+Multi-dimensional (4 
+axes) 
+Google Solution Challenge 2026  ·  Confidential  ·  Page  
+
+
+=== PAGE 7 ===
+LexAI — Legal Intelligence PlatformMaster Strategy & Implementation Document 
+Feature 
+Generic AI Chat 
+Enterprise Legal SaaS 
+LexAI 
+Semantic precedent search 
+No 
+No 
+Yes (live + embedded) 
+Courtroom simulation 
+No 
+No 
+Yes (3-agent 
+LangGraph) 
+Page-level citations 
+No 
+Partial 
+Yes (every answer 
+cited) 
+Indian law support 
+Partial 
+No 
+Yes (Indian Kanoon 
+integrated) 
+Voice legal assistant 
+No 
+No 
+Yes (Gemini Live API) 
+Programmatic visualisations 
+No 
+Basic charts 
+16 exhibit types 
+Cost 
+Subscription 
+$50K+/year 
+Open / Credits 
+ 
+Google Solution Challenge 2026  ·  Confidential  ·  Page  
+
+
+=== PAGE 8 ===
+LexAI — Legal Intelligence PlatformMaster Strategy & Implementation Document 
+4. Constraints, Challenges & Solutions 
+4.1 Technical Constraints 
+Constraint 
+Impact 
+Mitigation Strategy 
+Gemini API rate limits 
+(free tier) 
+Flash: 15 RPM / 
+1M TPM on free 
+tier — may 
+bottleneck demo 
+Implement request queue with exponential backoff; cache 
+all responses in Redis/local dict; use mock responses for 
+non-demo scenarios 
+Vertex AI Vector 
+Search — requires 
+billing 
+Production vector 
+DB needs GCP 
+billing enabled 
+Use FAISS locally for prototype (identical API surface). 
+Switch to Vertex AI only for final demo deployment using 
+credits 
+No fine-tuned Indian 
+legal model 
+Gemini is 
+US-centric by 
+training — may 
+miss Indian legal 
+nuances 
+Inject Indian legal context in system prompts; use few-shot 
+examples from Indian Contract Act, IPC references; 
+supplement with Indian Kanoon live search 
+PDF quality variance 
+Scanned PDFs, 
+handwritten filings 
+reduce OCR 
+accuracy 
+Cloud Vision Layout API handles most cases; add manual 
+annotation fallback for demo documents; pre-validate 
+demo PDF quality 
+Gemini Live API 
+latency 
+Voice agent may 
+have 1–3 second 
+response lag 
+Acceptable for legal use case; add visual "thinking" 
+indicator; pre-cache common queries for demo 
+Long document 
+context limits 
+Contracts > 500K 
+tokens may 
+exceed even 1M 
+context 
+Chunk documents > 200 pages; use hierarchical 
+summarisation for very long filings; in practice, most 
+contracts are 20–80 pages 
+Multi-agent simulation 
+cost 
+3 Gemini 2.5 Pro 
+calls per 
+simulation run 
+Use Flash for Plaintiff/Defence; reserve Pro only for Judge 
+agent; estimate 3,000–5,000 tokens per simulation = 
+~$0.01 per run at API prices 
+ 
+4.2 Resource Constraints (Budget) 
+Resource 
+What You Have 
+Limitation 
+Strategy 
+Google AI 
+Credits 
+1,000 credits (Pro 
+account) 
+Credits expire; 
+unknown exact 
+API-credit 
+conversion rate 
+Reserve credits for: final demo run, judge 
+evaluation session, one full end-to-end test. 
+Use free tier for all development. 
+GCP Free Tier 
+Always-free tier 
+across 20+ 
+services 
+Limited quota per 
+service 
+See Section 7 for exact free tier limits per 
+service 
+Compute 
+Local machine + 
+Cloud Run free 
+tier 
+Local only during 
+dev; Cloud Run 
+has cold starts 
+Develop 100% locally; deploy to Cloud Run 
+only for submission 
+Time 
+~4 weeks to 
+submission 
+Cannot build all 
+16 features fully 
+Ruthless MVP scoping — see Section 8 
+Team size 
+Assumed 1–4 
+students 
+Limited parallel 
+development 
+Modular architecture allows parallel 
+frontend/backend development 
+Google Solution Challenge 2026  ·  Confidential  ·  Page  
+
+
+=== PAGE 9 ===
+LexAI — Legal Intelligence PlatformMaster Strategy & Implementation Document 
+Resource 
+What You Have 
+Limitation 
+Strategy 
+Domain 
+expertise 
+May lack deep 
+Indian legal 
+knowledge 
+Risk of incorrect 
+legal analysis 
+Use disclaimers; focus on demonstrating 
+the framework, not legal accuracy 
+ 
+4.3 Possible Alternative Approaches Considered 
+Approach 
+Pros 
+Cons 
+Decision 
+Pure RAG chatbot 
+(simple) 
+Fast to build, 
+well-understood 
+Every team will do this 
+— zero differentiation on 
+innovation (25%) 
+REJECTED — not innovative 
+enough 
+Contract summariser 
+only 
+Very fast to build 
+Solves 10% of the 
+problem — misses 
+courtroom sim, risk 
+scoring 
+REJECTED — too narrow 
+Fine-tune a legal LLM 
+Very specialised 
+accuracy 
+Requires GPU compute, 
+weeks of training, huge 
+dataset — impossible in 
+4 weeks 
+REJECTED — not feasible in 
+timeframe 
+Use LlamaIndex + 
+open-source LLMs 
+Free, no API 
+costs 
+No Gemini = no Google 
+tech = disqualified from 
+Solution Challenge 
+scoring 
+REJECTED — loses judge 
+scoring points 
+PageIndex only (no 
+vector DB) 
+98.7% accuracy 
+on single docs 
+Cannot search across 
+firm's 200+ cases; no 
+Google Cloud story 
+PARTIAL — use for 
+single-doc analysis, Vector 
+DB for cross-case 
+LexAI full architecture 
+(chosen) 
+Maximum 
+technical merit, 
+maximum 
+innovation, 
+genuine 
+differentiator 
+Highest build complexity 
+— requires careful MVP 
+scoping 
+CHOSEN — highest 
+expected score 
+ 
+Google Solution Challenge 2026  ·  Confidential  ·  Page  
+
+
+=== PAGE 10 ===
+LexAI — Legal Intelligence PlatformMaster Strategy & Implementation Document 
+5. System Architecture 
+5.1 Five-Layer Architecture 
+Lay
+er 
+Name 
+Components 
+Technologies 
+L1 
+Ingestion 
+PDF upload handler, OCR 
+pipeline, document chunker, 
+Pub/Sub trigger 
+Cloud Storage, Cloud Vision API, Cloud 
+Pub/Sub, PyPDF2 
+L2 
+Intelligence 
+Clause extractor, risk scorer, 
+embedding generator, 
+relationship builder 
+Gemini 2.0 Flash, Gemini 2.5 Pro, 
+gemini-embedding-001 
+L3 
+Retrieval 
+Semantic search, 
+cross-document query, live 
+precedent retrieval 
+FAISS (proto) / Vertex AI Vector Search (prod), 
+Google Custom Search API 
+L4 
+Reasoning 
+Multi-agent courtroom 
+simulation, RAG chat, 
+strategy synthesiser 
+Gemini 2.5 Pro + Deep Think, LangGraph, 
+LangChain 
+L5 
+Interaction 
+Dashboard UI, AI chat, voice 
+agent, visualisation engine, 
+PDF export 
+Next.js, Gemini Live API, D3.js, ECharts, 
+Mermaid, KaTeX, WeasyPrint 
+ 
+5.2 Data Flow — Document Ingestion Pipeline 
+This is the foundation. Everything else depends on this working correctly. 
+ 
+PDF UPLOAD 
+    ↓ 
+Cloud Storage (raw PDF saved) 
+    ↓  [Pub/Sub message triggered] 
+Cloud Vision API → OCR text + layout + page markers 
+    ↓ 
+Text Chunker → clause-level chunks (by section headings + paragraph breaks) 
+    ↓ 
+Gemini 2.0 Flash (MEDIUM thinking) → structured clause JSON per chunk 
+    ↓  [parallel] 
+  Branch A: Risk Scorer (Gemini Flash) → risk_score per clause per dimension 
+  Branch B: Embedding Agent (gemini-embedding-001) → 3072-dim vector per clause 
+    ↓  [join] 
+Relationship Builder (Gemini Flash) → clause dependency graph JSON 
+    ↓ 
+Firestore → store clauses, scores, graph 
+FAISS / Vertex AI → store embeddings 
+    ↓ 
+WebSocket push → frontend dashboard updates in real time 
+ 
+5.3 Data Flow — Courtroom Simulation 
+USER LAUNCHES SIMULATION 
+    ↓ 
+Context Retriever → top-10 relevant clauses (FAISS search) + top-5 precedents (Google 
+Search) 
+    ↓ 
+Plaintiff Agent [Gemini 2.0 Flash, MEDIUM thinking] 
+    System: "You are senior plaintiff advocate. Build strongest arguments from context." 
+Google Solution Challenge 2026  ·  Confidential  ·  Page  
+
+
+=== PAGE 11 ===
+LexAI — Legal Intelligence PlatformMaster Strategy & Implementation Document 
+    Output: 5 structured arguments with clause citations 
+    ↓ 
+Defence Agent [Gemini 2.0 Flash, MEDIUM thinking] 
+    System: "You are defence counsel. Counter each plaintiff argument." 
+    Output: 5 counter-arguments with precedent citations 
+    ↓ 
+Judge Agent [Gemini 2.5 Pro, HIGH thinking / thinking_budget=8000] 
+    System: "You are HC judge. Score each argument 0-100. Identify weaknesses." 
+    Output: scores + observations + Mermaid sequence diagram string 
+    ↓ 
+Strategy Synthesiser [Gemini Flash] 
+    Output: one-page lawyer brief + suggested improvements 
+    ↓ 
+Frontend: renders Mermaid diagram + argument bar chart + strategy brief 
+ 
+5.4 Data Flow — RAG Chat 
+USER TYPES QUESTION 
+    ↓ 
+gemini-embedding-001 → embed question (task_type=RETRIEVAL_QUERY, 3072-dim) 
+    ↓ 
+FAISS search → top-8 clause chunks by cosine similarity (threshold τ = 0.78) 
+    ↓ 
+Google Custom Search API → top-3 Indian legal precedents 
+    ↓ 
+Context assembly: clauses + precedents + conversation history 
+    ↓ 
+Gemini 2.0 Flash (MEDIUM) → generate answer with [p.N] page citations 
+    ↓ 
+Stream tokens via WebSocket → frontend chat renders in real time 
+ 
+5.5 Full Technology Stack Reference 
+Layer 
+Technology 
+Version 
+Role 
+Free Tier / Cost 
+Frontend 
+Next.js 
+14 (App 
+Router) 
+Core framework, SSR, routing 
+Free 
+Frontend 
+React + 
+TypeScript 
+18 / 5.x 
+UI components + type safety 
+Free 
+Frontend 
+Tailwind CSS 
+3.4 
+Styling 
+Free 
+Frontend 
+D3.js 
+7.9 
+Timeline, Sankey, force 
+graph, radial tree 
+Free CDN 
+Frontend 
+Apache ECharts 
+5.4 
+Risk heatmap, sunburst chart 
+Free CDN 
+Frontend 
+Chart.js 
+4.4 
+Radar, bar, doughnut charts 
+Free CDN 
+Frontend 
+Mermaid.js 
+10.9 
+Courtroom sequence 
+diagrams 
+Free CDN 
+Frontend 
+KaTeX 
+0.16 
+LaTeX formula rendering 
+Free CDN 
+Frontend 
+React Flow 
+11 
+Interactive clause graph 
+Free 
+Backend 
+FastAPI + Python 
+0.110 / 3.12 
+API gateway, all AI 
+orchestration 
+Free 
+Backend 
+LangGraph 
+0.2 
+Multi-agent workflow 
+orchestration 
+Free 
+Google Solution Challenge 2026  ·  Confidential  ·  Page  
+
+
+=== PAGE 12 ===
+LexAI — Legal Intelligence PlatformMaster Strategy & Implementation Document 
+Layer 
+Technology 
+Version 
+Role 
+Free Tier / Cost 
+Backend 
+LangChain 
+0.2 
+RAG chains, prompt 
+templates 
+Free 
+Backend 
+FAISS 
+1.8 
+Local vector store (prototype) 
+Free (local) 
+Backend 
+Redis 
+7 
+Response cache, rate limit 
+Free (local) 
+Backend 
+WeasyPrint 
+62 
+Server-side PDF exhibit 
+export 
+Free 
+AI 
+Gemini 2.0 Flash 
+gemini-2.0-fl
+ash 
+Clause extraction, risk, chat, 
+sim agents 
+Free tier: 15 RPM 
+AI 
+Gemini 2.5 Pro 
+gemini-2.5-pr
+o-preview 
+Judge agent (Deep Think), 
+complex reasoning 
+Credits / 
+pay-per-use 
+AI 
+gemini-embeddin
+g-001 
+gemini-embe
+dding-001 
+Clause embeddings 
+(3072-dim) 
+Free tier available 
+AI 
+Gemini Live API 
+Live audio 
+Voice legal assistant 
+Free tier 
+GCP 
+Cloud Vision API 
+v1 
+PDF OCR + layout extraction 
+1,000 units/month 
+free 
+GCP 
+Firestore 
+Native mode 
+Cases, clauses, risk data — 
+real-time sync 
+50K reads/day free 
+GCP 
+Cloud Storage 
+Standard 
+Raw PDFs, processed text 
+5GB free 
+GCP 
+Cloud Run 
+Gen 2 
+All services containerised + 
+auto-scaled 
+2M requests/month 
+free 
+GCP 
+Cloud Pub/Sub 
+— 
+Async document processing 
+10GB/month free 
+GCP 
+Firebase Auth 
+— 
+User auth + RBAC 
+10K auth/month free 
+GCP 
+Google Custom 
+Search 
+v1 
+Live Indian legal precedent 
+search 
+100 queries/day 
+free 
+GCP 
+Vertex AI Vector 
+Search 
+— 
+Production clause index 
+(post-prototype) 
+Credits needed 
+ 
+Google Solution Challenge 2026  ·  Confidential  ·  Page  
+
+
+=== PAGE 13 ===
+LexAI — Legal Intelligence PlatformMaster Strategy & Implementation Document 
+6. Agentic Framework — LangGraph 
+Implementation 
+6.1 Why LangGraph (not plain LangChain or custom loops) 
+LangGraph models the agent workflow as a directed graph with typed state. This gives you: explicit state 
+management between agent steps, conditional branching (e.g. route to re-extraction if Gemini returns 
+malformed JSON), easy debugging of which node failed, and clean parallel execution (embed + risk score 
+simultaneously). For a multi-agent courtroom simulation, this is essential — you need guaranteed ordering 
+of Plaintiff → Defence → Judge. 
+ 
+6.2 Document Intelligence Graph — Complete Code 
+Save as agents/doc_pipeline.py: 
+ 
+from langgraph.graph import StateGraph, END 
+from typing import TypedDict, List, Optional 
+from google import genai 
+from google.cloud import vision, firestore 
+import faiss, numpy as np, json 
+ 
+client = genai.Client() 
+ 
+class DocState(TypedDict): 
+    pdf_path: str           # Cloud Storage path or local path 
+    case_id: str 
+    ocr_text: str           # Full OCR text 
+    page_map: dict          # {page_num: text} 
+    chunks: List[dict]      # [{chunk_id, text, page}] 
+    clauses: List[dict]     # Structured clause JSON from Gemini 
+    risk_scores: dict       # {clause_id: {severity, frequency, ambiguity, exposure}} 
+    embeddings: List        # 3072-dim vectors 
+    clause_graph: dict      # {nodes, edges} for D3 
+    summary: str 
+    error: Optional[str] 
+ 
+# Node 1: OCR 
+def ocr_node(state: DocState) -> DocState: 
+    vision_client = vision.ImageAnnotatorClient() 
+    with open(state["pdf_path"], "rb") as f: 
+        content = f.read() 
+    response = vision_client.document_text_detection( 
+        image=vision.Image(content=content) 
+    ) 
+    state["ocr_text"] = response.full_text_annotation.text 
+    # Also build page_map from response.full_text_annotation.pages 
+    return state 
+ 
+# Node 2: Chunk by clause structure 
+def chunk_node(state: DocState) -> DocState: 
+    # Split on clause markers: "1.", "2.", "Clause N", section headings 
+    import re 
+    pattern = r'(?=(?:CLAUSE|SECTION|ARTICLE|\d+\.\d*\s+[A-Z]))'  
+    raw_chunks = re.split(pattern, state["ocr_text"]) 
+    state["chunks"] = [{"chunk_id": f"c_{i}", "text": c.strip(), "page": 0} 
+                       for i, c in enumerate(raw_chunks) if len(c.strip()) > 50] 
+    return state 
+ 
+Google Solution Challenge 2026  ·  Confidential  ·  Page  
+
+
+=== PAGE 14 ===
+LexAI — Legal Intelligence PlatformMaster Strategy & Implementation Document 
+# Node 3: Clause Extraction with Gemini 2.0 Flash 
+EXTRACT_PROMPT = """ 
+Extract all legal clauses from this contract text. 
+Return ONLY valid JSON array. Each clause object must have: 
+{ "clause_id", "type", "page", "title", "text", "obligations": [], 
+  "parties": [], "references": [], "gemini_analysis", "suggested_remedy" } 
+Clause types: liability, indemnity, milestone, payment, ip, termination, 
+              force_majeure, governing_law, dispute_resolution, confidentiality 
+Text: {text} 
+""" 
+ 
+def extract_node(state: DocState) -> DocState: 
+    all_clauses = [] 
+    for chunk in state["chunks"]: 
+        resp = client.models.generate_content( 
+            model="gemini-2.0-flash", 
+            contents=EXTRACT_PROMPT.format(text=chunk["text"]), 
+            config={"response_mime_type": "application/json"} 
+        ) 
+        try: 
+            clauses = json.loads(resp.text) 
+            all_clauses.extend(clauses if isinstance(clauses, list) else [clauses]) 
+        except json.JSONDecodeError: 
+            pass  # Malformed — skip chunk 
+    state["clauses"] = all_clauses 
+    return state 
+ 
+# Node 4: Risk Scoring 
+RISK_PROMPT = """ 
+Score this legal clause on 4 dimensions, 0-100 (100 = maximum risk): 
+severity, frequency, ambiguity, legal_exposure 
+Return ONLY JSON: {"severity": N, "frequency": N, "ambiguity": N, "legal_exposure": N, 
+"overall": N} 
+Clause: {clause_text} 
+""" 
+ 
+def risk_node(state: DocState) -> DocState: 
+    risk_scores = {} 
+    for clause in state["clauses"]: 
+        resp = client.models.generate_content( 
+            model="gemini-2.0-flash", 
+            contents=RISK_PROMPT.format(clause_text=clause["text"]), 
+            config={"response_mime_type": "application/json"} 
+        ) 
+        risk_scores[clause["clause_id"]] = json.loads(resp.text) 
+    state["risk_scores"] = risk_scores 
+    return state 
+ 
+# Node 5: Embedding 
+def embed_node(state: DocState) -> DocState: 
+    texts = [c["text"] for c in state["clauses"]] 
+    result = client.models.embed_content( 
+        model="gemini-embedding-001", 
+        contents=texts, 
+        config={"task_type": "RETRIEVAL_DOCUMENT"} 
+    ) 
+    state["embeddings"] = [e.values for e in result.embeddings] 
+    # Store in FAISS 
+    vecs = np.array(state["embeddings"], dtype=np.float32) 
+    index = faiss.IndexFlatIP(3072)  # Inner product = cosine after normalise 
+    faiss.normalize_L2(vecs) 
+    index.add(vecs) 
+    faiss.write_index(index, f"indexes/{state['case_id']}.faiss") 
+    return state 
+Google Solution Challenge 2026  ·  Confidential  ·  Page  
+
+
+=== PAGE 15 ===
+LexAI — Legal Intelligence PlatformMaster Strategy & Implementation Document 
+ 
+# Build and compile graph 
+graph = StateGraph(DocState) 
+graph.add_node("ocr",     ocr_node) 
+graph.add_node("chunk",   chunk_node) 
+graph.add_node("extract", extract_node) 
+graph.add_node("risk",    risk_node) 
+graph.add_node("embed",   embed_node) 
+graph.set_entry_point("ocr") 
+graph.add_edge("ocr",     "chunk") 
+graph.add_edge("chunk",   "extract") 
+graph.add_edge("extract", "risk") 
+graph.add_edge("extract", "embed")  # Parallel branches 
+graph.add_edge("risk",    END) 
+graph.add_edge("embed",   END) 
+pipeline = graph.compile() 
+ 
+6.3 Courtroom Simulation Graph — Complete Code 
+Save as agents/courtroom.py: 
+ 
+class CourtState(TypedDict): 
+    case_id: str 
+    query: str 
+    clauses_context: str     # Retrieved clause text 
+    precedents_context: str  # Retrieved precedents 
+    plaintiff_args: str 
+    defence_args: str 
+    judge_eval: dict         # {scores, observations, mermaid_diagram} 
+    strategy_brief: str 
+ 
+PLAINTIFF_SYS = """You are a senior plaintiff's advocate at the Delhi High Court. 
+Given the case context, build the 5 strongest legal arguments for the plaintiff. 
+For each argument: state the legal principle, cite the specific clause, cite a precedent. 
+Be precise, structured, and assertive. Format as numbered list.""" 
+ 
+DEFENCE_SYS = """You are senior defence counsel. The plaintiff has made these arguments: 
+{plaintiff_args} 
+Counter each argument with: the weakness in their logic, alternative interpretation, 
+and a supporting precedent. Format as numbered list matching plaintiff's numbering.""" 
+ 
+JUDGE_SYS = """You are an experienced High Court judge. Evaluate both sides objectively. 
+For each argument pair, score Plaintiff 0-100 and Defence 0-100. 
+Then output a Mermaid sequenceDiagram showing the argument flow. 
+Return JSON: { 
+  "scores": [{"argument": N, "plaintiff": N, "defence": N, "observation": "..."}], 
+  "overall_plaintiff": N, "overall_defence": N, 
+  "key_weaknesses": ["..."], 
+  "mermaid": "sequenceDiagram\n  ..." 
+}""" 
+ 
+def plaintiff_agent(state: CourtState) -> CourtState: 
+    resp = client.models.generate_content( 
+        model="gemini-2.0-flash", 
+        system_instruction=PLAINTIFF_SYS, 
+        
+contents=f"Context:\n{state['clauses_context']}\n\nPrecedents:\n{state['precedents_context'
+]}", 
+        config={"thinking_config": {"thinking_budget": 2048}} 
+    ) 
+    state["plaintiff_args"] = resp.text 
+    return state 
+Google Solution Challenge 2026  ·  Confidential  ·  Page  
+
+
+=== PAGE 16 ===
+LexAI — Legal Intelligence PlatformMaster Strategy & Implementation Document 
+ 
+def judge_agent(state: CourtState) -> CourtState: 
+    prompt = f"Plaintiff: {state['plaintiff_args']}\n\nDefence: {state['defence_args']}" 
+    resp = client.models.generate_content( 
+        model="gemini-2.5-pro-preview",   # Pro for judge reasoning 
+        system_instruction=JUDGE_SYS, 
+        contents=prompt, 
+        config={"thinking_config": {"thinking_budget": 8000}} 
+    ) 
+    state["judge_eval"] = json.loads(resp.text) 
+    return state 
+ 
+6.4 Model Selection Strategy — Cost Control 
+Task 
+Model 
+Thinking Budget 
+Est. Tokens 
+Cost Tier 
+Clause extraction (per 
+chunk) 
+gemini-2.0-flash 
+MEDIUM (2048) 
+~2,000 in + 1,000 
+out 
+Free tier 
+Risk scoring (per clause) 
+gemini-2.0-flash 
+LOW 
+~500 in + 100 out 
+Free tier 
+Embedding (per clause) 
+gemini-embedding-00
+1 
+N/A 
+~300 tokens 
+Free tier 
+RAG chat (per message) 
+gemini-2.0-flash 
+MEDIUM 
+~3,000 in + 500 out 
+Free tier 
+Plaintiff agent 
+gemini-2.0-flash 
+MEDIUM (2048) 
+~4,000 in + 1,500 
+out 
+Free tier 
+Defence agent 
+gemini-2.0-flash 
+MEDIUM (2048) 
+~5,000 in + 1,500 
+out 
+Free tier 
+Judge agent 
+gemini-2.5-pro-previe
+w 
+HIGH (8000) 
+~8,000 in + 2,000 
+out 
+CREDITS 
+Strategy synthesiser 
+gemini-2.0-flash 
+LOW 
+~3,000 in + 800 out 
+Free tier 
+Voice agent (per 
+session) 
+Gemini Live API 
+N/A 
+~10 minutes audio 
+Free tier 
+ 
+Credit Budget Estimate 
+One full end-to-end run (40-page contract + 1 courtroom simulation): 
+  • Clause extraction: ~50 chunks × 3K tokens = 150K tokens (Flash — FREE) 
+  • Risk scoring: ~30 clauses × 600 tokens = 18K tokens (Flash — FREE) 
+  • Embeddings: ~30 clauses × 300 tokens = 9K tokens (FREE) 
+  • Judge agent: ~10K tokens (2.5 Pro — COSTS CREDITS) 
+  • Estimated credit cost per full run: < 5 credits 
+  • 1,000 credits → 200+ complete end-to-end demo runs. You will not run out. 
+ 
+Google Solution Challenge 2026  ·  Confidential  ·  Page  
+
+
+=== PAGE 17 ===
+LexAI — Legal Intelligence PlatformMaster Strategy & Implementation Document 
+7. Zero-Cost Resource Strategy 
+7.1 Google AI Studio — Free Tier Limits (March 2026) 
+Model 
+Free RPM 
+Free TPM 
+Free Daily Limit 
+Best Used For 
+gemini-2.0-flash 
+15 req/min 
+1M tokens/min 
+Generous 
+All extraction, scoring, chat, 
+plaintiff/defence agents 
+gemini-2.5-pro-preview 
+2 req/min 
+32K tokens/min 
+50 req/day free 
+Judge agent only — use 
+sparingly 
+gemini-embedding-001 
+5 req/min 
+100K tokens/min 
+Generous 
+All clause embeddings 
+Gemini Live API 
+Limited 
+sessions 
+N/A 
+Demo use 
+Voice agent demo 
+ 
+Key Free Tier Insight 
+gemini-2.0-flash is free for the vast majority of your use case. You only need credits for Gemini 2.5 Pro 
+(Judge agent). Budget your 1,000 credits for: (1) ~100 judge agent calls during development, (2) the live 
+demo session on submission day, (3) buffer for re-runs. 
+Practical rule: develop everything with Flash, swap in 2.5 Pro only for the judge agent call. 
+ 
+7.2 GCP Always-Free Tier (No Billing Required) 
+GCP Service 
+Free Tier Limit 
+LexAI Usage 
+Will Free Tier Suffice? 
+Cloud Run 
+2M requests/month, 
+360K GB-sec compute 
+Demo: ~100 requests 
+total 
+YES — comfortably 
+Cloud Vision API 
+1,000 units/month (OCR) 
+Demo: ~20 PDF 
+pages 
+YES — 20 pages = ~20 
+units 
+Firestore 
+50K reads, 20K writes, 
+20K deletes/day 
+Demo: <500 
+reads/writes 
+YES — 100x headroom 
+Cloud Storage 
+5 GB storage, 1 GB 
+egress/month 
+Demo PDFs: <50MB 
+total 
+YES 
+Cloud Pub/Sub 
+10 GB data/month 
+Demo: negligible 
+YES 
+Firebase Auth 
+10K auth 
+operations/month 
+Demo: <50 logins 
+YES 
+Google Custom 
+Search API 
+100 queries/day free 
+Dev + demo: <100/day 
+YES — cache results 
+Cloud Logging 
+50 GB ingestion/month 
+Debug logs only 
+YES 
+ 
+7.3 Local-Free Tools (Zero Cloud Cost) 
+Cloud Service 
+Local Free 
+Replacement 
+Migration Effort 
+to Cloud 
+Notes 
+Vertex AI Vector 
+Search 
+FAISS (pip install 
+faiss-cpu) 
+Low — identical 
+API surface via 
+LangChain 
+adapter 
+Save FAISS index as .faiss 
+file per case_id 
+Google Solution Challenge 2026  ·  Confidential  ·  Page  
+
+
+=== PAGE 18 ===
+LexAI — Legal Intelligence PlatformMaster Strategy & Implementation Document 
+Cloud Service 
+Local Free 
+Replacement 
+Migration Effort 
+to Cloud 
+Notes 
+Cloud SQL / 
+PostgreSQL 
+SQLite (built into Python) 
+Low — swap 
+connection string 
+Sufficient for prototype 
+case/user data 
+Redis (Cloud 
+Memorystore) 
+Redis local (docker run 
+redis) or Python dict 
+cache 
+None for 
+prototype 
+Dict cache fine for 
+single-session demo 
+Cloud Pub/Sub 
+Python asyncio.Queue() 
+Low — replace 
+publisher with 
+queue.put() 
+Identical async semantics for 
+prototype 
+Celery + Redis 
+Simple Python threading 
+or asyncio tasks 
+None 
+Background tasks without 
+worker infrastructure 
+Secrets Manager 
+.env file (gitignored) 
+None — add 
+dotenv load 
+NEVER commit API keys to 
+repo 
+ 
+7.4 Free Hosting for Submission 
+Component 
+Free Hosting Option 
+Deployment Command 
+Limitations 
+Next.js Frontend 
+Vercel free tier 
+vercel deploy 
+100GB 
+bandwidth/month — 
+fine for judges 
+FastAPI Backend 
+Cloud Run (GCP free 
+tier) 
+gcloud run deploy 
+Cold starts ~2s — use 
+warmup ping 
+FAISS index files 
+Bundle with Cloud Run 
+container 
+COPY indexes/ in Dockerfile 
+Persists only within 
+container instance 
+Demo PDF 
+Cloud Storage free tier 
+gsutil cp demo.pdf gs://... 
+5GB limit — fine 
+Firestore 
+Always-free tier 
+Auto — via Firebase SDK 
+50K reads/day — fine 
+ 
+Google Solution Challenge 2026  ·  Confidential  ·  Page  
+
+
+=== PAGE 19 ===
+LexAI — Legal Intelligence PlatformMaster Strategy & Implementation Document 
+8. Mock Strategy — Building a Demoable 
+Prototype Fast 
+8.1 The Core Principle: UI-First Development 
+The most common hackathon mistake: building backend logic that works but has no frontend — and the 
+judges never see the value. The correct order is: 
+ 
+10.​
+Build the complete frontend UI with hardcoded mock JSON data (2 days) 
+11.​
+The UI should look and feel exactly like the final product 
+12.​
+Then replace mock data with real API calls one by one (remaining weeks) 
+13.​
+On demo day, every screen works — either from real data or mock fallback 
+ 
+This approach means you always have something to show. Even if the Gemini API call fails during the live 
+demo, your mock fallback kicks in and the judge never knows. 
+ 
+8.2 Mock Data Files — Create These First 
+Create a mock/ directory with these JSON files. These are the exact shapes your real Gemini pipeline will 
+output: 
+ 
+mock/case_overview.json 
+{ 
+  "case_id": "demo_mehta_001", 
+  "title": "Mehta Industries Pvt. Ltd. v. TechCorp Ltd.", 
+  "court": "High Court of Delhi", 
+  "case_number": "CS(COMM) 441/2024", 
+  "strength_score": 72, 
+  "documents": 23, 
+  "days_to_hearing": 14, 
+  "risk_summary": { "critical": 3, "medium": 2, "low": 1 } 
+} 
+ 
+mock/clauses.json (excerpt) 
+[{ 
+  "clause_id": "c_14_3b", 
+  "type": "liability", 
+  "page": 47, 
+  "title": "Consequential Damages — Unlimited Liability", 
+  "text": "Vendor liability for consequential damages shall be unlimited in cases of 
+fundamental breach.", 
+  "risk_score": 0.82, 
+  "risk_dimensions": { "severity":82, "frequency":60, "ambiguity":71, "legal_exposure":88 
+}, 
+  "gemini_analysis": "Commercially unreasonable. Courts have struck down similar unlimited 
+liability clauses.", 
+  "suggested_remedy": "Cap liability at 12 months fees." 
+}] 
+ 
+mock/simulation.json 
+{ 
+  "plaintiff_args": "1. TechCorp breached milestone obligations under Clause 8.2...", 
+  "defence_args": "1. Force majeure applies — third-party API dependency caused delay...", 
+  "judge_eval": { 
+    "overall_plaintiff": 74, 
+Google Solution Challenge 2026  ·  Confidential  ·  Page  
+
+
+=== PAGE 20 ===
+LexAI — Legal Intelligence PlatformMaster Strategy & Implementation Document 
+    "overall_defence": 51, 
+    "scores": [{"argument":1,"plaintiff":88,"defence":42,"observation":"Milestone breach is 
+clear."}], 
+    "mermaid": "sequenceDiagram\n  P->>J: Clause 8.2 breach\n  J-->>P: Clear — plaintiff 
+wins this point" 
+  }, 
+  "strategy_brief": "File for specific performance + damages. Lead with Clause 8.2..." 
+} 
+ 
+8.3 Frontend Mock Service — useMockData Hook 
+// hooks/useCaseData.ts 
+const USE_MOCK = process.env.NEXT_PUBLIC_USE_MOCK === "true"; 
+ 
+export async function getCaseOverview(caseId: string) { 
+  if (USE_MOCK) { 
+    return import("../mock/case_overview.json"); 
+  } 
+  return fetch(`/api/v1/cases/${caseId}`).then(r => r.json()); 
+} 
+ 
+export async function runSimulation(caseId: string, query: string) { 
+  if (USE_MOCK) { 
+    // Simulate 3-second delay to make it feel real 
+    await new Promise(r => setTimeout(r, 3000)); 
+    return import("../mock/simulation.json"); 
+  } 
+  return fetch(`/api/v1/cases/${caseId}/simulate`, { 
+    method: "POST", body: JSON.stringify({ query }) 
+  }).then(r => r.json()); 
+} 
+ 
+Toggle Strategy 
+Set NEXT_PUBLIC_USE_MOCK=true in .env.local during development. 
+Set NEXT_PUBLIC_USE_MOCK=false for the real demo. 
+Add keyboard shortcut (Ctrl+Shift+M) in dev mode to toggle mock/real instantly. 
+This lets you rehearse the demo without consuming API credits. 
+ 
+8.4 Backend Mock Endpoints — FastAPI 
+# routes/mock_router.py — activated by MOCK_MODE=true env var 
+from fastapi import APIRouter 
+import json, asyncio 
+ 
+mock_router = APIRouter(prefix="/api/v1/mock") 
+ 
+@mock_router.post("/cases/{case_id}/analyze") 
+async def mock_analyze(case_id: str): 
+    await asyncio.sleep(2)  # Simulate processing time 
+    return json.load(open("mock/clauses.json")) 
+ 
+@mock_router.post("/cases/{case_id}/simulate") 
+async def mock_simulate(case_id: str): 
+    await asyncio.sleep(3)  # Makes the demo feel dramatic 
+    return json.load(open("mock/simulation.json")) 
+ 
+@mock_router.post("/cases/{case_id}/chat") 
+async def mock_chat(case_id: str, query: str): 
+Google Solution Challenge 2026  ·  Confidential  ·  Page  
+
+
+=== PAGE 21 ===
+LexAI — Legal Intelligence PlatformMaster Strategy & Implementation Document 
+    responses = { 
+      "indemnity": "Based on Clause 22.1 [p.63], the indemnification is overbroad...", 
+      "default": "Based on my analysis of the contract [p.47], I recommend..." 
+    } 
+    key = "indemnity" if "indemnity" in query.lower() else "default" 
+    return {"answer": responses[key], "citations": [{"page": 63, "clause": "22.1"}]} 
+ 
+8.5 Prototype Evaluation Checklist 
+Use this checklist to self-evaluate your prototype before submission: 
+ 
+Feature 
+Mock Ready? 
+Real API 
+Ready? 
+Demo 
+Critical? 
+Priority 
+Upload PDF + show 
+processing animation 
+Must have 
+Nice to have 
+YES 
+P0 
+Risk heatmap (ECharts) 
+from clause data 
+Must have 
+Must have 
+YES 
+P0 
+Case timeline (D3.js) 
+Must have 
+Must have 
+YES 
+P0 
+Clause risk list with 
+scores 
+Must have 
+Must have 
+YES 
+P0 
+AI chat with citation (e.g. 
+[p.47]) 
+Must have 
+Must have 
+YES 
+P0 
+Courtroom simulation 
+(Plaintiff + Judge) 
+Must have 
+Must have 
+YES 
+P0 
+Courtroom Mermaid 
+sequence diagram 
+Must have 
+Must have 
+YES 
+P0 
+Voice agent (Gemini 
+Live) 
+Mock audio 
+Real API 
+YES 
+P1 
+Precedent search results 
+Static list ok 
+Real search 
+Yes 
+P1 
+Clause force graph (D3) 
+Must have 
+Must have 
+Yes 
+P1 
+Payment Sankey (D3) 
+Must have 
+Not needed 
+No 
+P2 
+KaTeX formulas panel 
+Must have 
+Not needed 
+No 
+P2 
+PDF export (WeasyPrint) 
+Not needed 
+Not needed 
+No 
+P3 
+Multi-firm RBAC 
+Not needed 
+Not needed 
+No 
+P3 
+ 
+P0 = Without this, do not submit. P1 = Strong to have. P2 = Nice to have. P3 = 
+Post-hackathon. 
+Focus every hour of build time on P0 features first. A demo with perfect P0 features scores better than a 
+demo with all 16 features half-working. 
+ 
+Google Solution Challenge 2026  ·  Confidential  ·  Page  
+
+
+=== PAGE 22 ===
+LexAI — Legal Intelligence PlatformMaster Strategy & Implementation Document 
+9. Four-Week Build Roadmap 
+9.1 Week-by-Week Plan 
+Week 
+Focus 
+Daily Tasks 
+End of Week Milestone 
+Week 
+1Days 1–7 
+Foundation + 
+Mock UI 
+Day 1: Setup repos, env, install all 
+depsDay 2–3: Build complete Next.js UI 
+with mock JSON (all screens)Day 4–5: 
+FastAPI skeleton + mock endpointsDay 
+6–7: Wire mock UI to mock API — full 
+demo flow working 
+Complete UI demo works 
+end-to-end with mock data. 
+Judges could see a presentable 
+product at this point. 
+Week 
+2Days 
+8–14 
+Real AI Pipeline 
+Day 8–9: Cloud Vision OCR + PDF 
+upload to Cloud StorageDay 10–11: 
+Gemini Flash clause extraction — real 
+JSONDay 12–13: FAISS embedding + 
+RAG chat with real citationsDay 14: Risk 
+scoring + heatmap wired to real data 
+Real PDF can be uploaded, 
+processed, and chatted with. 
+Risk heatmap shows real 
+scores. 
+Week 
+3Days 
+15–21 
+Courtroom Sim + 
+Voice 
+Day 15–16: LangGraph courtroom 
+simulation (Plaintiff + Defence + 
+Judge)Day 17: Mermaid diagram from 
+judge output renders in UIDay 18–19: 
+Gemini Live API voice agent 
+integrationDay 20–21: Google Custom 
+Search precedent retrieval 
+Full courtroom simulation runs 
+live. Voice agent works. 
+Precedents show real results. 
+Week 
+4Days 
+22–28 
+Polish + Deploy + 
+Demo 
+Day 22–23: UI polish — animations, 
+loading states, error handlingDay 24: 
+Deploy to Cloud Run + Vercel, test live 
+URLDay 25–26: Record 3-minute demo 
+video (multiple takes)Day 27: Prepare 
+written submission, architecture 
+diagramDay 28: Submit 
+Live demo URL works. 3-minute 
+video recorded and edited. 
+Submission complete. 
+ 
+9.2 Daily Starter — Day 1 Setup Commands 
+# 1. Create project structure 
+mkdir lexai && cd lexai 
+mkdir backend frontend mock indexes 
+ 
+# 2. Backend setup 
+cd backend 
+python -m venv venv && source venv/bin/activate 
+pip install fastapi uvicorn google-generativeai google-cloud-vision 
+pip install google-cloud-firestore google-cloud-storage 
+pip install langgraph langchain langchain-google-genai 
+pip install faiss-cpu numpy pydantic python-multipart 
+pip install python-dotenv redis 
+ 
+# 3. Frontend setup 
+cd ../frontend 
+npx create-next-app@latest . --typescript --tailwind --app 
+npm install d3 echarts echarts-for-react chart.js react-chartjs-2 
+npm install mermaid katex reactflow 
+npm install @google/generative-ai firebase 
+ 
+# 4. Environment file (backend/.env) 
+GEMINI_API_KEY=your_key_from_ai_studio 
+GOOGLE_APPLICATION_CREDENTIALS=./service_account.json 
+Google Solution Challenge 2026  ·  Confidential  ·  Page  
+
+
+=== PAGE 23 ===
+LexAI — Legal Intelligence PlatformMaster Strategy & Implementation Document 
+MOCK_MODE=true 
+ 
+# 5. Frontend env (frontend/.env.local) 
+NEXT_PUBLIC_API_URL=http://localhost:8000 
+NEXT_PUBLIC_USE_MOCK=true 
+ 
+# 6. Start both servers 
+cd backend && uvicorn main:app --reload --port 8000 
+cd frontend && npm run dev 
+ 
+9.3 Project Directory Structure 
+lexai/ 
+├── backend/ 
+│   ├── main.py                    # FastAPI app entry point 
+│   ├── agents/ 
+│   │   ├── doc_pipeline.py        # LangGraph ingestion graph 
+│   │   ├── courtroom.py           # LangGraph courtroom simulation 
+│   │   ├── rag_chat.py            # RAG chat agent 
+│   │   └── precedent_search.py    # Google Custom Search integration 
+│   ├── routes/ 
+│   │   ├── cases.py               # Case CRUD endpoints 
+│   │   ├── documents.py           # Upload + analysis endpoints 
+│   │   ├── chat.py                # Streaming chat endpoint 
+│   │   ├── simulation.py          # Courtroom simulation endpoint 
+│   │   └── mock_router.py         # Mock endpoints (dev only) 
+│   ├── services/ 
+│   │   ├── ocr_service.py         # Cloud Vision wrapper 
+│   │   ├── embedding_service.py   # gemini-embedding-001 + FAISS 
+│   │   ├── firestore_service.py   # Firestore CRUD 
+│   │   └── search_service.py      # Google Custom Search 
+│   ├── models/ 
+│   │   └── schemas.py             # Pydantic models 
+│   └── indexes/                   # FAISS .faiss files (gitignored) 
+├── frontend/ 
+│   ├── app/ 
+│   │   ├── page.tsx               # Dashboard 
+│   │   ├── cases/[id]/ 
+│   │   │   ├── page.tsx           # Case overview 
+│   │   │   ├── chat/page.tsx      # AI chat 
+│   │   │   ├── simulate/page.tsx  # Courtroom sim 
+│   │   │   └── exhibits/page.tsx  # Visualisations 
+│   ├── components/ 
+│   │   ├── RiskHeatmap.tsx        # ECharts heatmap 
+│   │   ├── Timeline.tsx           # D3 timeline 
+│   │   ├── ClauseGraph.tsx        # D3 force graph 
+│   │   ├── CourtSimulation.tsx    # Simulation UI 
+│   │   └── VoiceAgent.tsx         # Gemini Live UI 
+│   └── hooks/ 
+│       └── useCaseData.ts         # Mock/real data toggling 
+├── mock/ 
+│   ├── case_overview.json 
+│   ├── clauses.json 
+│   ├── simulation.json 
+│   ├── precedents.json 
+│   └── timeline.json 
+└── docker-compose.yml             # Local: backend + redis 
+ 
+Google Solution Challenge 2026  ·  Confidential  ·  Page  
+
+
+=== PAGE 24 ===
+LexAI — Legal Intelligence PlatformMaster Strategy & Implementation Document 
+10. Demo Strategy — 3-Minute Video Plan 
+10.1 The Golden Rule of Hackathon Demos 
+Never explain. Show. 
+Every second you spend explaining what the product does is a second you are not showing it doing 
+something impressive. The judges have seen 500 demos. They make decisions in 30 seconds. Open 
+with the most impressive thing immediately. 
+For LexAI: your most impressive thing is the courtroom simulation. Start there — then go back to show 
+how you got there. 
+ 
+10.2 Recommended 3-Minute Structure 
+Timestam
+p 
+Section 
+Content 
+What Judge Thinks 
+0:00–0:20 
+Hook 
+Show completed courtroom 
+simulation: 3 AI agents debating a 
+real clause, judge scoring 74% vs 
+51%. No preamble. 
+"I have never seen this before." 
+0:20–0:35 
+Problem 
+One sentence: "Indian lawyers 
+spend 40 hours per contract 
+review. LexAI cuts that to 40 
+minutes." 
+"OK I understand the impact." 
+0:35–1:15 
+Core Demo — 
+Upload 
+Upload a real 40-page SaaS 
+contract PDF. Show real-time: 
+OCR progress → clause 
+extraction → risk heatmap 
+appearing. Narrate: "Gemini 2.0 
+Flash extracted 31 clauses. Three 
+are critical risk." 
+"The technical pipeline actually 
+works." 
+1:15–1:45 
+Core Demo — 
+Risk + Chat 
+Click the 88% risk indemnity 
+clause. AI explains it in chat with 
+citation [p.63]. Show it citing the 
+Indian Contract Act. 
+"It grounds its answers — not 
+hallucinating." 
+1:45–2:15 
+Core Demo — 
+Simulation 
+Launch courtroom simulation on 
+this clause. Show Plaintiff → 
+Defence → Judge agents running. 
+Show Mermaid sequence diagram 
+appearing. 
+"Multi-agent AI reasoning — 
+impressive." 
+2:15–2:35 
+Voice Agent 
+Activate voice: speak "What are 
+my strongest arguments?" — AI 
+responds by voice. 20 seconds. 
+"Multimodal — checks the Gemini 
+box." 
+2:35–3:00 
+Impact + Close 
+Show the exhibits tab with all 
+visualisations. Say: "LexAI uses 
+Gemini 2.5 Pro, 10 GCP services, 
+and LangGraph to transform legal 
+document work. Available at 
+[URL]." 
+"Well executed. Full Google 
+stack." 
+ 
+10.3 Demo Safety Net — What If Something Breaks 
+Google Solution Challenge 2026  ·  Confidential  ·  Page  
+
+
+=== PAGE 25 ===
+LexAI — Legal Intelligence PlatformMaster Strategy & Implementation Document 
+Risk 
+Mitigation 
+Gemini API slow / 
+timeout 
+Keep mock fallback active. If real API hangs after 5s, auto-fall to mock 
+response. Seamless. 
+Cloud Run cold start 
+Ping your Cloud Run URL every 5 minutes via a cron job on demo day to keep it 
+warm. 
+Network issues (live 
+demo) 
+Have the demo PDF pre-uploaded and pre-processed. Start from Step 3 (risk 
+heatmap already showing), not Step 1 (upload). 
+Mermaid diagram fails 
+to render 
+Pre-generate a static SVG of the courtroom diagram as fallback image. Show 
+that if Mermaid fails. 
+Voice agent latency 
+Demo voice for 20 seconds only. Short question, quick answer. Do not have a 
+conversation in the demo. 
+Judge asks to see 
+source code 
+Have GitHub repo public, clean, with a good README and architecture 
+diagram. Send the link proactively. 
+ 
+10.4 What to Include in Written Submission 
+Field 
+What to Write 
+Project Name 
+LexAI — Legal Intelligence & Courtroom Simulation Platform 
+SDG Alignment 
+SDG 16: Peace, Justice and Strong Institutions — reducing access barriers in 
+legal services 
+Problem Statement 
+Legal professionals spend 40–60% of time on document analysis. No AI tool 
+handles Indian law, clause structure, and courtroom prep together. 
+Solution Summary 
+LexAI uses Gemini 2.5 Pro, LangGraph multi-agent orchestration, and 
+RAG++ to transform contracts into structured intelligence — and uniquely 
+simulates courtroom arguments. 
+Google Tech Used 
+Gemini 2.0 Flash, Gemini 2.5 Pro (Deep Think), gemini-embedding-001, 
+Gemini Live API, Cloud Vision API, Firestore, Cloud Storage, Cloud Run, 
+Cloud Pub/Sub, Firebase Auth, Google Custom Search API 
+Impact 
+Reduces contract analysis from 8 hours to 15 minutes. Provides courtroom 
+simulation unavailable in any existing tool. Accessible to small firms (open 
+source). 
+GitHub URL 
+[your public repo] 
+Live Demo URL 
+[your Cloud Run / Vercel URL] 
+ 
+Google Solution Challenge 2026  ·  Confidential  ·  Page  
+
+
+=== PAGE 26 ===
+LexAI — Legal Intelligence PlatformMaster Strategy & Implementation Document 
+11. Retrieval Strategy — Vector DB vs PageIndex 
+vs File Search 
+11.1 Three Options Compared 
+Dimension 
+Vector DB (FAISS → 
+Vertex AI) 
+PageIndex (VectifyAI) 
+Gemini File Search Tool 
+Mechanism 
+Embed text chunks → 
+cosine similarity 
+search 
+Hierarchical tree index 
+→ LLM tree traversal 
+Managed RAG inside 
+Gemini API 
+Accuracy on 
+structured docs 
+~75–85% 
+~98.7% 
+(FinanceBench SOTA) 
+~85–90% 
+Cross-document 
+search 
+Excellent — queries 
+entire firm history 
+No — 
+document-scoped only 
+Good across uploaded files 
+Infrastructure 
+FAISS local (free) → 
+Vertex AI (credits) 
+pip install vectorify 
+(free) 
+Fully managed — zero 
+infra 
+Citation grounding 
+Manual (page refs 
+from metadata) 
+Exact structural node 
+Built-in 
+Dynamic updates 
+Real-time — new docs 
+indexed instantly 
+Per document re-index 
+Upload and done 
+Scale (1,000+ docs) 
+Built for this 
+Not designed for 
+corpus-wide 
+Limited (10 stores/project) 
+Google ecosystem fit 
+Native GCP 
+Third-party 
+Native Gemini API 
+Legal clause structure 
+Poor — chunking 
+destroys clause 
+hierarchy 
+Excellent — preserves 
+hierarchy 
+Moderate 
+ 
+11.2 Recommended: Hybrid Architecture 
+Use all three for different jobs — each where it wins: 
+ 
+Query Type 
+Use This Retrieval 
+Why 
+"Explain Clause 14.3 in this 
+contract" 
+PageIndex (single 
+document) 
+Structure-aware — preserves clause 
+hierarchy perfectly 
+"Find all indemnity clauses 
+across our 50 cases" 
+FAISS / Vertex AI Vector 
+Search 
+Cross-document semantic search at scale 
+"Quick Q&A on this uploaded 
+contract" (chat) 
+Gemini File Search Tool 
+Zero infra — perfect for conversational use 
+"Find Indian precedents on 
+milestone breach" 
+Google Custom Search 
+API 
+Live web retrieval — most current 
+judgements 
+"How does Clause 14 interact 
+with Clause 22?" 
+PageIndex 
+Intra-document cross-reference reasoning 
+ 
+Prototype Decision 
+Google Solution Challenge 2026  ·  Confidential  ·  Page  
+
+
+=== PAGE 27 ===
+LexAI — Legal Intelligence PlatformMaster Strategy & Implementation Document 
+For the hackathon prototype: use FAISS + Gemini File Search Tool only. Skip PageIndex and Vertex AI 
+— they add complexity without demo benefit. Mention PageIndex in the architecture presentation as the 
+production upgrade path for single-document deep analysis. 
+ 
+Google Solution Challenge 2026  ·  Confidential  ·  Page  
+
+
+=== PAGE 28 ===
+LexAI — Legal Intelligence PlatformMaster Strategy & Implementation Document 
+12. Data Schemas — Firestore & Pydantic 
+12.1 Firestore Collections 
+Collection 
+Document ID 
+Key Fields 
+Written By 
+Read By 
+cases 
+case_id (UUID) 
+title, court, type, status, risk_score, 
+hearing_date, assigned_to[] 
+API on create 
+Dashboard, 
+chat agent 
+documents 
+doc_id (UUID) 
+case_id, filename, storage_path, 
+pages, status, ocr_text_path, 
+analyzed_at 
+Ingestion agent 
+Clause 
+extractor 
+clauses 
+clause_id (string) 
+case_id, doc_id, page, type, title, 
+text, risk_score, risk_dimensions{}, 
+obligations[], references[] 
+Clause extractor 
+agent 
+RAG agent, 
+risk 
+dashboard 
+clause_graph 
+case_id 
+nodes[], edges[], created_at 
+Relationship 
+builder agent 
+D3 force 
+graph 
+component 
+simulations 
+sim_id (UUID) 
+case_id, plaintiff_args, 
+defence_args, judge_eval{}, 
+strategy_brief, mermaid_diagram, 
+created_at 
+Courtroom sim 
+agent 
+Simulation 
+UI 
+chat_sessions 
+session_id 
+(UUID) 
+case_id, user_id, 
+messages[{role,content,citations[]}], 
+created_at 
+Chat agent 
+Chat UI 
+precedents 
+prec_id (UUID) 
+case_id, query, 
+results[{title,court,year,relevance,snip
+pet,url}], created_at 
+Search agent 
+Precedent 
+panel 
+ 
+12.2 Pydantic Schemas (backend/models/schemas.py) 
+from pydantic import BaseModel 
+from typing import List, Optional, Dict 
+ 
+class RiskDimensions(BaseModel): 
+    severity: float        # 0-100 
+    frequency: float       # 0-100 
+    ambiguity: float       # 0-100 
+    legal_exposure: float  # 0-100 
+    overall: float         # computed weighted average 
+ 
+class Clause(BaseModel): 
+    clause_id: str 
+    type: str              # liability|indemnity|milestone|payment|ip|... 
+    page: int 
+    title: str 
+    text: str 
+    risk_score: float      # 0-1 normalised 
+    risk_dimensions: RiskDimensions 
+    obligations: List[str] 
+    parties: List[str] 
+    references: List[str]  # other clause_ids referenced 
+    gemini_analysis: str 
+    suggested_remedy: Optional[str] 
+ 
+class SimulationResult(BaseModel): 
+    plaintiff_args: str 
+Google Solution Challenge 2026  ·  Confidential  ·  Page  
+
+
+=== PAGE 29 ===
+LexAI — Legal Intelligence PlatformMaster Strategy & Implementation Document 
+    defence_args: str 
+    overall_plaintiff: int # 0-100 
+    overall_defence: int 
+    argument_scores: List[Dict] 
+    key_weaknesses: List[str] 
+    mermaid_diagram: str   # raw Mermaid syntax for frontend 
+    strategy_brief: str 
+ 
+class ChatMessage(BaseModel): 
+    role: str              # user | assistant 
+    content: str 
+    citations: List[Dict]  # [{page: N, clause_id: str}] 
+ 
+Google Solution Challenge 2026  ·  Confidential  ·  Page  
+
+
+=== PAGE 30 ===
+LexAI — Legal Intelligence PlatformMaster Strategy & Implementation Document 
+13. Security, Privacy & Compliance 
+13.1 Security Architecture 
+Concern 
+Approach 
+Implementation 
+API Key Protection 
+Google Secret 
+Manager in 
+production; .env file 
+(gitignored) in dev 
+Never hardcode keys. Add .env to .gitignore day one. 
+Use python-dotenv. 
+Authentication 
+Firebase Auth — 
+email/password for 
+prototype 
+JWT token in Authorization header on all FastAPI 
+endpoints. Middleware validates token. 
+Input Validation 
+Pydantic v2 on all API 
+inputs 
+Prevents prompt injection via uploaded documents. 
+Validate file type, size, content. 
+Document Privacy 
+Documents stay in 
+your GCP project 
+Do not log document content to console. Cloud Logging 
+captures only metadata. 
+CORS 
+FastAPI CORS 
+middleware 
+Allow only your frontend domain in production. 
+Rate Limiting 
+Simple counter in 
+Redis/dict 
+Prevent abuse — max 10 API calls/minute per user in 
+prototype. 
+Repo Security 
+Public repo is fine for 
+submission 
+Ensure no API keys, service account JSONs, or test 
+PDFs with real data are committed. 
+ 
+13.2 Legal Disclaimer (Add to UI) 
+Important 
+LexAI is an AI-assisted legal research tool for educational and research purposes. It does not constitute 
+legal advice. All analysis should be verified by a qualified legal professional. AI-generated risk scores 
+and courtroom simulations are indicative only and may contain errors. 
+This disclaimer is important for the hackathon submission — it shows awareness of responsible AI 
+deployment. 
+ 
+Google Solution Challenge 2026  ·  Confidential  ·  Page  
+
+
+=== PAGE 31 ===
+LexAI — Legal Intelligence PlatformMaster Strategy & Implementation Document 
+14. Quick Reference — Commands & Cheat Sheet 
+14.1 Key API Calls 
+Gemini 2.0 Flash — Clause Extraction 
+client.models.generate_content( 
+    model="gemini-2.0-flash", 
+    contents=prompt, 
+    config={"response_mime_type":"application/json", 
+            "thinking_config":{"thinking_budget":2048}} 
+) 
+ 
+gemini-embedding-001 — Embed Clause 
+client.models.embed_content( 
+    model="gemini-embedding-001", 
+    contents=clause_text, 
+    config={"task_type":"RETRIEVAL_DOCUMENT"} 
+) 
+ 
+Gemini 2.5 Pro — Judge Agent (Deep Think) 
+client.models.generate_content( 
+    model="gemini-2.5-pro-preview", 
+    contents=judge_prompt, 
+    config={"thinking_config":{"thinking_budget":8000}, 
+            "response_mime_type":"application/json"} 
+) 
+ 
+FAISS — Store + Search Embeddings 
+import faiss, numpy as np 
+index = faiss.IndexFlatIP(3072)          # Build 
+faiss.normalize_L2(vecs); index.add(vecs) 
+faiss.write_index(index, "case.faiss")   # Save 
+ 
+index = faiss.read_index("case.faiss")   # Load 
+faiss.normalize_L2(query_vec) 
+D, I = index.search(query_vec, k=8)      # Search top-8 
+ 
+14.2 Deployment Cheat Sheet 
+# Dockerise backend 
+docker build -t lexai-backend ./backend 
+ 
+# Deploy to Cloud Run 
+gcloud run deploy lexai-backend \ 
+  --image gcr.io/PROJECT_ID/lexai-backend \ 
+  --region asia-south1 \ 
+  --allow-unauthenticated \ 
+  --memory 2Gi --cpu 2 
+ 
+# Deploy frontend to Vercel 
+cd frontend && vercel --prod 
+ 
+# Set env vars on Cloud Run 
+gcloud run services update lexai-backend \ 
+  --set-env-vars GEMINI_API_KEY=$KEY,MOCK_MODE=false 
+ 
+Google Solution Challenge 2026  ·  Confidential  ·  Page  
+
+
+=== PAGE 32 ===
+LexAI — Legal Intelligence PlatformMaster Strategy & Implementation Document 
+14.3 Useful Links 
+Resource 
+URL 
+Google AI Studio (free API key) 
+https://aistudio.google.com 
+Gemini API Documentation 
+https://ai.google.dev/gemini-api/docs 
+LangGraph Documentation 
+https://langchain-ai.github.io/langgraph/ 
+GDSC Solution Challenge 
+Portal 
+https://developers.google.com/community/gdsc-solution-challenge 
+Cloud Run Free Tier Details 
+https://cloud.google.com/run/pricing 
+Firestore Free Tier Details 
+https://firebase.google.com/docs/firestore/quotas 
+Indian Kanoon (precedents) 
+https://indiankanoon.org 
+Google Custom Search API 
+https://developers.google.com/custom-search 
+FAISS Documentation 
+https://faiss.ai/ 
+gemini-embedding-001 Release 
+Notes 
+https://ai.google.dev/gemini-api/docs/embeddings 
+ 
+15. Pre-Submission Final Checklist 
+ 
+Category 
+Item 
+Done? 
+Code 
+All P0 features working end-to-end with real API calls 
+[ ] 
+Code 
+Mock fallback active for all P0 features 
+[ ] 
+Code 
+No API keys, secrets, or sensitive data in GitHub repo 
+[ ] 
+Code 
+README.md with setup instructions and architecture 
+diagram 
+[ ] 
+Deploy 
+Frontend live on Vercel with HTTPS URL 
+[ ] 
+Deploy 
+Backend live on Cloud Run with no cold-start issues 
+[ ] 
+Deploy 
+Demo PDF pre-loaded and pre-processed on live server 
+[ ] 
+Demo 
+3-minute video recorded, edited, under 3:00 exactly 
+[ ] 
+Demo 
+Demo opens with courtroom simulation (most impressive 
+thing first) 
+[ ] 
+Demo 
+Voice agent demo works on the recorded video 
+[ ] 
+Demo 
+All visualisations visible and labelled in video 
+[ ] 
+Submission 
+SDG alignment clearly stated (SDG 16) 
+[ ] 
+Submission 
+All 11 Google products named in the submission form 
+[ ] 
+Submission 
+Live demo URL tested from a different device/network 
+[ ] 
+Submission 
+Written submission spell-checked and under word limit 
+[ ] 
+Legal 
+AI disclaimer visible in the UI 
+[ ] 
+ 
+Google Solution Challenge 2026  ·  Confidential  ·  Page  
+
+
+=== PAGE 33 ===
+LexAI — Legal Intelligence PlatformMaster Strategy & Implementation Document 
+Final Thought 
+The courtroom simulation is your unfair advantage. No other team will have it. Every decision you make 
+— what to build, what to cut, how long to demo — should be made in service of making that feature 
+shine. Build it first. Polish it most. Lead with it. 
+Good luck. LexAI can win this. 
+ 
+Google Solution Challenge 2026  ·  Confidential  ·  Page  

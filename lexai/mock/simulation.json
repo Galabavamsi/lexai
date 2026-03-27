@@ -1,0 +1,18 @@
+{
+  "plaintiff_args": "1. TechCorp breached milestone obligations under Clause 8.2...\n2. Consequential damages apply under Clause 14...",
+  "defence_args": "1. Force majeure applies — third-party API dependency caused delay...\n2. Clause 14 is a standard commercial boilerplate...",
+  "judge_eval": {
+    "overall_plaintiff": 74,
+    "overall_defence": 51,
+    "scores": [
+      {
+        "argument": 1,
+        "plaintiff": 88,
+        "defence": 42,
+        "observation": "Milestone breach is clear without a cure period."
+      }
+    ],
+    "mermaid": "sequenceDiagram\n  actor Plaintiff\n  actor Judge\n  actor Defence\n  Plaintiff->>Judge: Clause 8.2 breach due to delay\n  Defence->>Judge: Force majeure claimed (3rd party API)\n  Judge-->>Plaintiff: Clear breach established, Force majeure not justified\n  Judge-->>Defence: Rejected force majeure application"
+  },
+  "strategy_brief": "File for specific performance + damages. Lead with Clause 8.2..."
+}

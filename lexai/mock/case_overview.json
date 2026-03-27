@@ -1,0 +1,14 @@
+{
+  "case_id": "demo_mehta_001",
+  "title": "Mehta Industries Pvt. Ltd. v. TechCorp Ltd.",
+  "court": "High Court of Delhi",
+  "case_number": "CS(COMM) 441/2024",
+  "strength_score": 72,
+  "documents": 23,
+  "days_to_hearing": 14,
+  "risk_summary": {
+    "critical": 3,
+    "medium": 2,
+    "low": 1
+  }
+}

@@ -1,0 +1,40 @@
+[
+  {
+    "clause_id": "c_14_3b",
+    "type": "liability",
+    "page": 47,
+    "title": "Consequential Damages — Unlimited Liability",
+    "text": "Vendor liability for consequential damages shall be unlimited in cases of fundamental breach.",
+    "risk_score": 0.82,
+    "risk_dimensions": {
+      "severity": 82,
+      "frequency": 60,
+      "ambiguity": 71,
+      "legal_exposure": 88
+    },
+    "gemini_analysis": "Commercially unreasonable. Courts have struck down similar unlimited liability clauses.",
+    "suggested_remedy": "Cap liability at 12 months fees.",
+    "obligations": ["Provide full indemnity indefinitely"],
+    "parties": ["Vendor", "Client"],
+    "references": []
+  },
+  {
+    "clause_id": "c_8_2",
+    "type": "milestone",
+    "page": 12,
+    "title": "Delivery Milestone Deadlines",
+    "text": "Any delay exceeding 15 days in milestone delivery will trigger automatic termination without notice.",
+    "risk_score": 0.95,
+    "risk_dimensions": {
+      "severity": 95,
+      "frequency": 80,
+      "ambiguity": 20,
+      "legal_exposure": 90
+    },
+    "gemini_analysis": "A 15-day termination without cure period is highly aggressive.",
+    "suggested_remedy": "Introduce a 30-day cure period for the breach before termination can occur.",
+    "obligations": ["Deliver milestone strictly on time"],
+    "parties": ["Vendor"],
+    "references": []
+  }
+]
